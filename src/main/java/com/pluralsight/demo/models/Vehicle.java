@@ -1,8 +1,10 @@
 package com.pluralsight.demo.models;
 
+import com.pluralsight.demo.models.enums.VehicleStatus;
 import com.pluralsight.demo.models.enums.VehicleType;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 
 
 @Entity
@@ -13,7 +15,7 @@ public class Vehicle {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
     private Long id;
-    private int vin;
+    private String vin;
     private int year;
     private String make;
     private String model;
@@ -22,17 +24,20 @@ public class Vehicle {
     private VehicleType vehicleType;
     private String color;
     private int odometer;
-    private double price;
+    private BigDecimal price;
+
+    @Enumerated(EnumType.STRING)
+    private VehicleStatus vehicleStatus;
 
     @ManyToOne
-    @JoinColumn(name = "dealership_id")
+    @JoinColumn(name = "dealershipId")
     private Dealership dealership;
 
     public Vehicle(){
 
     }
 
-    public Vehicle(int vin, int year, String make, String model, VehicleType vehicleType, String color, int odometer, double price) {
+    public Vehicle(String vin, int year, String make, String model, VehicleType vehicleType, String color, int odometer, BigDecimal price) {
         this.vin = vin;
         this.year = year;
         this.make = make;
@@ -43,6 +48,22 @@ public class Vehicle {
         this.price = price;
     }
 
+    public VehicleStatus getVehicleStatus() {
+        return vehicleStatus;
+    }
+
+    public void setVehicleStatus(VehicleStatus vehicleStatus) {
+        this.vehicleStatus = vehicleStatus;
+    }
+
+    public Dealership getDealership() {
+        return dealership;
+    }
+
+    public void setDealership(Dealership dealership) {
+        this.dealership = dealership;
+    }
+
     public Long getId() {
         return id;
     }
@@ -51,11 +72,11 @@ public class Vehicle {
         this.id = id;
     }
 
-    public int getVin() {
+    public String getVin() {
         return vin;
     }
 
-    public void setVin(int vin) {
+    public void setVin(String vin) {
         this.vin = vin;
     }
 
@@ -107,11 +128,11 @@ public class Vehicle {
         this.odometer = odometer;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 }

@@ -12,7 +12,7 @@ public abstract class Contract {
     private String customerName;
 
     @ManyToOne
-    @JoinColumn(name = "vehicle_id")
+    @JoinColumn(name = "vehicleId")
     private Vehicle vehicleSold;
 
     public Contract(String date, String customerName, Vehicle vehicleSold) {
